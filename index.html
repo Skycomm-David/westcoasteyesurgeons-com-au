@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>West Coast Eye Surgeons — concept previews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f7f8;
+      --text: #17313b;
+      --muted: #607784;
+      --line: #dbe4e8;
+      --card: #ffffff;
+      --accent: #1d6b86;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 80px; }
+    h1 { font-family: Newsreader, Georgia, serif; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -0.04em; margin: 0 0 14px; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 65ch; margin: 0 0 28px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: 0 16px 40px rgba(20, 46, 57, 0.07); }
+    .card h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); line-height: 1.55; }
+    .btn { display: inline-block; padding: 12px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; }
+    .note { margin-top: 28px; padding: 16px 18px; border-radius: 16px; background: #fff8e7; border: 1px solid #ead7a1; color: #6d5721; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>West Coast Eye Surgeons concept previews</h1>
+    <p class="lead">These are temporary preview concepts for review only. They are not the final site and they intentionally avoid generic AI-sounding medical copy. Facts like surgeon names, exact procedures, locations, and referral flow still need client confirmation before anything goes live on the real domain.</p>
+    <div class="grid">
+      <section class="card">
+        <h2>WW1 — clinical trust</h2>
+        <p>Calmer, more specialist, more referral-friendly. Best if the practice wants a conservative and credible tone.</p>
+        <a class="btn" href="./ww1.html">Open ww1</a>
+      </section>
+      <section class="card">
+        <h2>WW2 — premium specialist</h2>
+        <p>More polished and higher-end, while still restrained enough to suit ophthalmology and specialist care.</p>
+        <a class="btn" href="./ww2.html">Open ww2</a>
+      </section>
+      <section class="card">
+        <h2>WW3 — accessible local care</h2>
+        <p>Warmer and easier to approach. Strong option if patient clarity and usability matter most.</p>
+        <a class="btn" href="./ww3.html">Open ww3</a>
+      </section>
+    </div>
+    <div class="note">Temporary preview only. Do not treat this repo as the final production website.</div>
+  </main>
+</body>
+</html>

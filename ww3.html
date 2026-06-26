@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WW3 — Accessible local care | West Coast Eye Surgeons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fbfaf7;
+      --surface: #ffffff;
+      --surface-soft: #f2ede6;
+      --ink: #253332;
+      --muted: #667472;
+      --green: #286c57;
+      --green-soft: #e6f0eb;
+      --line: #dde5df;
+      --sand: #efe7dc;
+      --shadow: 0 22px 52px rgba(35, 51, 50, 0.08);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fffdf9 0%, #fbfaf7 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,253,249,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(37,51,50,0.06);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { font-weight: 700; letter-spacing: -0.02em; }
+    .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.95rem; }
+    .nav-cta {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero {
+      padding: 52px 0 32px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-copy {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 32px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    h1, h2 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      margin: 0;
+    }
+    h1 { font-size: clamp(3.1rem, 7vw, 5.3rem); max-width: 10ch; }
+    .lead {
+      margin: 18px 0 26px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.7;
+      max-width: 58ch;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn, .ghost {
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .btn { background: var(--green); color: white; }
+    .ghost { border: 1px solid var(--line); background: white; }
+    .visual {
+      min-height: 560px;
+      border-radius: 32px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #f1e8dc 0%, #eaf0ea 48%, #dfe9e3 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+    .bubble {
+      max-width: 370px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(37,51,50,0.08);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .bubble strong { display: block; margin-bottom: 8px; color: var(--ink); }
+    section { padding: 28px 0; }
+    .section-title { margin-bottom: 18px; }
+    .section-title h2, .split-card h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+    .section-title p { max-width: 62ch; color: var(--muted); line-height: 1.68; }
+    .service-grid, .list-grid, .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card, .split-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 44px rgba(35,51,50,0.05);
+    }
+    .card { padding: 22px; }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .split-card { padding: 28px; }
+    .card h3 { margin: 0 0 10px; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .card p, .split-card p, .faq-grid p, footer p { margin: 0; color: var(--muted); line-height: 1.66; }
+    .checklist { margin: 14px 0 0; padding-left: 18px; color: var(--muted); }
+    .checklist li { margin-bottom: 9px; }
+    .faq-grid .card strong { display: block; margin-bottom: 10px; }
+    footer { padding: 30px 0 56px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero, .service-grid, .list-grid, .faq-grid, .split { grid-template-columns: 1fr; }
+      .links { display: none; }
+      .hero-copy, .visual { padding: 28px; }
+      .visual { min-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">West Coast Eye Surgeons</div>
+      <nav class="links">
+        <a href="#services">Services</a>
+        <a href="#patients">Patients</a>
+        <a href="#contact">Contact</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Contact the clinic</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">WW3 · Accessible local care</div>
+        <h1>Friendlier, easier, still unmistakably specialist.</h1>
+        <p class="lead">This concept softens the tone without making the clinic feel small-time. It is built for a practice that wants patients to feel less intimidated, while still giving referrers enough confidence that the site is professionally run.</p>
+        <div class="actions">
+          <a class="btn" href="#patients">See patient info</a>
+          <a class="ghost" href="#services">Browse services</a>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="bubble">
+          <strong>Best fit</strong>
+          Use this version if the clinic wants to feel approachable and local without looking generic.
+        </div>
+        <div class="bubble">
+          <strong>What changes</strong>
+          Softer colour palette, more welcoming typography, and stronger emphasis on "what to expect" before the first visit.
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-title">
+        <h2>Still service-led. Just warmer.</h2>
+        <p>The homepage keeps the same useful specialist structure, but the presentation is less formal and easier for anxious first-time patients to absorb.</p>
+      </div>
+      <div class="service-grid">
+        <article class="card"><h3>Cataract assessment and surgery</h3><p>Clear path for people noticing vision changes or already referred for surgical review.</p></article>
+        <article class="card"><h3>Glaucoma review and monitoring</h3><p>Good for long-term management pages that need to sound careful and practical.</p></article>
+        <article class="card"><h3>Retina and macular conditions</h3><p>Lets the site speak clearly to people dealing with sudden concern or ongoing retinal care.</p></article>
+        <article class="card"><h3>Diabetic eye assessment</h3><p>Important for both referral clarity and search relevance.</p></article>
+        <article class="card"><h3>Dry eye and ocular surface care</h3><p>A more approachable service area that benefits from plain language and symptom-based copy.</p></article>
+        <article class="card"><h3>Eyelid and related concerns</h3><p>Keep the wording broad until the final scope of care is approved.</p></article>
+      </div>
+    </section>
+
+    <section id="patients">
+      <div class="split">
+        <div class="split-card">
+          <h2>What patients usually want to know</h2>
+          <p>This direction makes practical answers part of the homepage instead of pushing them to a buried FAQ page.</p>
+          <ul class="checklist">
+            <li>Whether a referral is required</li>
+            <li>What to bring to the appointment</li>
+            <li>Whether testing, imaging, or dilating drops may be involved</li>
+            <li>What happens after the consultation</li>
+          </ul>
+        </div>
+        <div class="split-card" id="contact">
+          <h2>What contact should feel like</h2>
+          <p>The site should make it easy to call, send an enquiry, or understand the referral route. On a warmer concept like this, the contact area can do more conversion work without looking salesy.</p>
+          <ul class="checklist">
+            <li>Visible phone and enquiry path</li>
+            <li>Clear location information before the footer</li>
+            <li>Short note about referrals and what to bring</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Why choose this one</h2>
+        <p>This is the strongest option if the practice wants patients to feel guided rather than impressed from a distance.</p>
+      </div>
+      <div class="list-grid">
+        <article class="card"><h3>Feels less clinical</h3><p>Good for a practice that wants to reduce stress before the first appointment.</p></article>
+        <article class="card"><h3>Still clearly specialist</h3><p>The structure stays disciplined, so the warmth does not come at the cost of credibility.</p></article>
+        <article class="card"><h3>Strong handoff into a full build</h3><p>Easy to extend into patient pages, service pages, clinician profiles, and contact/location sections.</p></article>
+      </div>
+    </section>
+
+    <section id="faqs">
+      <div class="section-title">
+        <h2>Questions this style should answer early</h2>
+        <p>The content here should sound plain and steady, not legalistic or over-produced.</p>
+      </div>
+      <div class="faq-grid">
+        <article class="card"><strong>Will my eyes be dilated?</strong><p>Explain that some visits involve dilating drops depending on the reason for review and the tests needed.</p></article>
+        <article class="card"><strong>What should I bring?</strong><p>Referral letter if supplied, glasses, medication list, and any recent reports or imaging.</p></article>
+        <article class="card"><strong>Can someone come with me?</strong><p>Useful prompt for the final version if dilation or treatment may affect transport afterwards.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Concept only. Final production version still needs confirmed clinicians, addresses, contact details, referral rules, and approved service scope.</p>
+  </footer>
+</body>
+</html>

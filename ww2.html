@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WW2 — Premium specialist care | West Coast Eye Surgeons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #081b31;
+      --muted: #637487;
+      --line: #dde7f0;
+      --purple: #533afd;
+      --purple-deep: #3020b0;
+      --soft: #f7f9fe;
+      --soft-purple: #f0efff;
+      --night: #18214a;
+      --shadow: rgba(50,50,93,0.18) 0 32px 48px -30px, rgba(0,0,0,0.08) 0 18px 30px -18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #fbfcff 0%, #f6f8fd 28%, #ffffff 100%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251,252,255,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(8,27,49,0.06);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { font-weight: 600; letter-spacing: -0.02em; }
+    .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.96rem; }
+    .nav-cta {
+      padding: 11px 18px;
+      border-radius: 6px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 600;
+    }
+    .hero {
+      padding: 58px 0 32px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(83,58,253,0.08);
+      color: var(--purple);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 7vw, 5.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+      font-weight: 300;
+      max-width: 10ch;
+    }
+    .lead {
+      font-size: 1.18rem;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 58ch;
+      margin: 18px 0 28px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn, .ghost {
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .btn { background: var(--purple); color: white; }
+    .ghost { border: 1px solid #cfd8ff; color: var(--purple); background: rgba(255,255,255,0.8); }
+    .hero-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f9f7ff 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .callout {
+      background: var(--night);
+      color: white;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .callout .small { color: rgba(255,255,255,0.66); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+    .callout strong { display: block; font-size: 1.45rem; line-height: 1.2; font-weight: 500; margin-bottom: 10px; }
+    .callout p, .panel-grid div, .card p, .split-card p, footer p {
+      margin: 0;
+      line-height: 1.62;
+      color: inherit;
+    }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .panel-grid div {
+      padding: 16px;
+      border-radius: 14px;
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .panel-grid strong { display: block; margin-bottom: 6px; color: var(--ink); }
+    section { padding: 28px 0; }
+    .section-title { margin-bottom: 18px; }
+    .section-title h2, .split-card h2 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: -0.04em;
+      font-weight: 300;
+    }
+    .section-title p { max-width: 62ch; color: var(--muted); line-height: 1.68; }
+    .service-grid, .reason-grid, .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 10px; font-size: 1.18rem; font-weight: 500; letter-spacing: -0.02em; }
+    .card p { color: var(--muted); }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .split-card {
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #f6f8fe 100%);
+      box-shadow: var(--shadow);
+    }
+    .bullet-list { margin: 14px 0 0; padding-left: 18px; color: var(--muted); }
+    .bullet-list li { margin-bottom: 9px; }
+    .faq-grid .card strong { display: block; margin-bottom: 10px; font-weight: 600; }
+    footer { padding: 30px 0 56px; color: var(--muted); }
+    @media (max-width: 900px) {
+      .hero, .service-grid, .reason-grid, .faq-grid, .split { grid-template-columns: 1fr; }
+      .panel-grid { grid-template-columns: 1fr; }
+      .links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">West Coast Eye Surgeons</div>
+      <nav class="links">
+        <a href="#services">Services</a>
+        <a href="#why">Why this one</a>
+        <a href="#referrals">Referrals</a>
+        <a href="#faqs">FAQs</a>
+      </nav>
+      <a class="nav-cta" href="#referrals">For referrers</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">WW2 · Premium specialist care</div>
+        <h1>Sharper, more premium, still grounded in real clinic information.</h1>
+        <p class="lead">This direction is cleaner and a bit more high-end than WW1, but it still behaves like a medical website. The message is specialist expertise, strong service organisation, and a referral pathway that feels looked after.</p>
+        <div class="actions">
+          <a class="btn" href="#services">Explore services</a>
+          <a class="ghost" href="#why">See why it works</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="callout">
+          <div class="small">Positioning</div>
+          <strong>Best when the brand needs to feel more polished than a typical clinic site.</strong>
+          <p>This is the one to choose if the practice wants stronger perceived expertise without drifting into generic luxury branding.</p>
+        </div>
+        <div class="panel-grid">
+          <div><strong>Visual feel</strong>More refined type, cleaner spacing, stronger contrast.</div>
+          <div><strong>Strategic fit</strong>Good if referrals matter but patient acquisition still needs warmth.</div>
+          <div><strong>Main strength</strong>Looks expensive without becoming abstract or hard to use.</div>
+          <div><strong>Still needed</strong>Clinician names, locations, referral details, and booking rules.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-title">
+        <h2>The homepage should still be service-led.</h2>
+        <p>Even in the more premium direction, the structure stays practical. Service pages are what make the site useful, searchable, and credible.</p>
+      </div>
+      <div class="service-grid">
+        <article class="card"><h3>Cataract assessment and surgery</h3><p>Give people a clear starting point if they are searching for surgery, lens options, or review after vision change.</p></article>
+        <article class="card"><h3>Glaucoma diagnosis and management</h3><p>Signal long-term specialist follow-up and monitoring, not a one-page generic overview.</p></article>
+        <article class="card"><h3>Retina and macular care</h3><p>Useful for both patients and optometrists trying to understand whether the practice is the right referral destination.</p></article>
+        <article class="card"><h3>Diabetic eye disease</h3><p>Keep the service specific so the site captures referral intent instead of vague eye-health traffic.</p></article>
+        <article class="card"><h3>Dry eye and ocular surface care</h3><p>Important for symptom-led search behaviour and a more complete specialist service mix.</p></article>
+        <article class="card"><h3>Eyelid and related procedures</h3><p>Leave the exact scope broad until the final surgeon lineup and treatment offer are confirmed.</p></article>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="section-title">
+        <h2>Why this direction is stronger than the first round</h2>
+        <p>The earlier concepts leaned too much into visual gimmicks. This one feels more like a real private specialist site someone would trust with an actual referral.</p>
+      </div>
+      <div class="reason-grid">
+        <article class="card"><h3>Premium without looking fake</h3><p>The design feels current, but the page still earns trust through information density and clarity.</p></article>
+        <article class="card"><h3>Referrers are part of the story</h3><p>There is room to make the professional pathway visible instead of hiding it in a footer link.</p></article>
+        <article class="card"><h3>Easy transition into full build</h3><p>The layout already knows where surgeon profiles, service pages, FAQs, and contact details should live.</p></article>
+      </div>
+    </section>
+
+    <section id="referrals">
+      <div class="split">
+        <div class="split-card">
+          <h2>For referrers</h2>
+          <p>A referrer page should sound like it was written for optometrists and GPs, not for patients with a heading changed at the top.</p>
+          <ul class="bullet-list">
+            <li>Show the preferred referral pathway clearly</li>
+            <li>Explain what helps with triage and planning</li>
+            <li>Make urgent escalation practical once confirmed by the clinic</li>
+          </ul>
+        </div>
+        <div class="split-card">
+          <h2>For patients</h2>
+          <p>The premium look still needs simple patient language. People mainly want to know what to bring, what the visit might involve, and what happens next.</p>
+          <ul class="bullet-list">
+            <li>Bring referral documents, glasses, medications, and recent reports</li>
+            <li>Testing and imaging may happen on the day</li>
+            <li>Dilation can affect driving afterwards for some appointments</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqs">
+      <div class="section-title">
+        <h2>Homepage questions worth answering early</h2>
+        <p>These are the practical questions that stop people bouncing back to Google or calling the clinic just to ask something basic.</p>
+      </div>
+      <div class="faq-grid">
+        <article class="card"><strong>Do I need a referral?</strong><p>Use the final clinic policy here once confirmed. This answer should be plain, short, and impossible to misread.</p></article>
+        <article class="card"><strong>How long will my appointment take?</strong><p>Explain that ophthalmology visits often include imaging and testing, which can make them longer than a standard GP consult.</p></article>
+        <article class="card"><strong>Will treatment happen on the same day?</strong><p>Set expectations that the plan depends on the reason for review, examination findings, and discussion with the specialist.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Concept only. Final content still needs approved surgeon bios, hospital affiliations, contact details, referral pathways, and fee information.</p>
+  </footer>
+</body>
+</html>
